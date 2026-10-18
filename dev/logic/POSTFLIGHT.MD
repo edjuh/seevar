@@ -19,6 +19,13 @@ Postflight decides whether the frame is scientifically usable.
 **Entry condition:** FLIGHT complete, raw FITS present in `data/local_buffer/`
 **Exit condition:** Ledger stamped, archive updated, report products staged
 
+Optional native photometry exports are handled alongside this chain by
+`core/postflight/native_postflight.py`. They match the target by sky position,
+scope and raw exposure start, then write a separate quicklook CSV and audit
+JSON. Their presence, absence or QC verdict cannot change a science verdict,
+cadence or ledger magnitude. AAVSO/BAA exporters explicitly reject these
+unverified measurements. See [native photometry](SEESTAR_NATIVE_PHOTOMETRY.MD).
+
 ---
 
 ## The Sovereign Postflight Sequence (P1-P8)

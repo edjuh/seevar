@@ -217,6 +217,17 @@ require_stacked_products      = true
 auto_park                  = true
 auto_shutdown_scope        = false
 
+# Native CSV quicklooks are separate from accepted TG science and AAVSO output.
+# Place exported files under csv_root/scope01/, csv_root/scope02/, etc.
+[postflight.seestar_native]
+enabled             = false
+csv_root            = "data/seestar_exports"
+match_radius_arcsec = 5.0
+min_comps           = 3
+min_snr             = 5.0
+max_error           = 0.2
+time_tolerance_sec  = 1.0
+
 # -----------------------------------------------------------------------------
 # CALIBRATION — optional
 # Darks are reusable across equivalent Seestar models, but only for matching

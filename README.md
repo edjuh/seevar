@@ -146,7 +146,21 @@ The telescope is treated as a directly controlled instrument.
 SeeVar captures and preserves raw science FITS.
 Flight ends when a trustworthy raw frame has been captured and committed.
 
-### Bayer-aware photometry
+### Native Seestar photometry quicklooks
+
+Seestar 3.4 CSV exports can now provide immediate light curves without local
+plate solving or source extraction. Import them with
+`dev/tools/reports/import_seestar_photometry.py`, or enable the optional
+`[postflight.seestar_native]` sidecar. Model identity is retained for S30-Pro
+and S50-Pro runs; compatibility must be checked on each scope.
+
+Native results remain `SEESTAR_NATIVE` with an unverified passband. They cannot
+be relabelled TG/V or enter AAVSO/BAA reports. Standard Bayer-green reduction
+continues to determine science success. See
+[native photometry setup and validation](dev/logic/SEESTAR_NATIVE_PHOTOMETRY.MD)
+for CSV import, relative comparisons, and the PEM-authenticated S50 Pro probe.
+
+### Bayer-aware science reduction
 
 SeeVar does not rely on naive debayering for production photometry.
 Its scientific direction is Bayer-aware source measurement directly on the sensor mosaic.

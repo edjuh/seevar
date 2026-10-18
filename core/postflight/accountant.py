@@ -37,6 +37,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from core.postflight.calibration_engine import CalibrationEngine
+from core.postflight.native_postflight import collect_native_photometry
 from core.postflight.master_analyst import MasterAnalyst
 from core.postflight.dark_calibrator import dark_calibrator
 from core.postflight.calibration_assets import ensure_calibration_dirs, save_missing_calibrations
@@ -1216,6 +1217,21 @@ def process_buffer():
             row["scope_id"] = req_scope_id
             row["scope_name"] = req_scope_name
             row["capture_file"] = items[-1]["path"].name
+
+            native_config = load_config()
+            if native_config.get("postflight", {}).get("seestar_native", {}).get("enabled") is True:
+                if ra_deg is not None and dec_deg is not None:
+                    native_dir = (REPORT_DIR / "seestar_native" /
+                                  _safe_name(session_started_utc) / _safe_name(req_scope_id or "unknown") /
+                                  f"{_safe_name(key)}_{_safe_name(str(date_obs))}")
+                    row["seestar_native"] = collect_native_photometry(
+                        items, target=key, ra_deg=ra_deg, dec_deg=dec_deg,
+                        scope_id=req_scope_id, config=native_config,
+                        project_root=PROJECT_ROOT, output_dir=native_dir,
+                    )
+                else:
+                    row["seestar_native"] = {"status": "unavailable",
+                                              "reason": "missing target coordinates", "aavso_ready": False}
 
             if date_obs and not str(date_obs).endswith("Z"):
                 date_obs = str(date_obs) + "Z"

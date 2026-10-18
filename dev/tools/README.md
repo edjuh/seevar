@@ -5,6 +5,15 @@
 - `telescope/`: Live telescope diagnostics, PEM-auth probes, SSH probes, pre-alignment, RPC, SSC schedule injection, and widefield solve helpers.
 - `ops/`: Cleanup and session triage tools that do not steer hardware.
 
+Native Seestar photometry:
+`python dev/tools/reports/import_seestar_photometry.py --help`
+
+PEM-authenticated read-only probe:
+`python dev/tools/telescope/probe_seestar_photometry.py --host SCOPE_IP --pem /private/seestar.pem`
+
+See [native photometry setup](../logic/SEESTAR_NATIVE_PHOTOMETRY.MD) for the
+required CSV schema, per-scope directories, QC and science-report boundary.
+
 SSC schedule injection:
 `python dev/tools/telescope/inject_ssc_schedule.py --device 1 --payload data/ssc_payload.json --dry-run`
 Remove `--dry-run` to replace the target scope scheduler; add `--start` only when ready to run.

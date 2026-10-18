@@ -46,6 +46,7 @@ from core.postflight.aavso_reporter import (
     AAVSOReporter,
     BAACCDReporter,
     BAAModifiedExtendedReporter,
+    require_reportable_observation,
 )
 from core.postflight.gaia_resolver import _cache_path
 from core.utils.env_loader import load_config
@@ -443,6 +444,7 @@ def _aavso_ready_observations(observations: list[dict]) -> list[dict]:
 # Turn one accepted summary row into the normalized observation payload used by
 # the AAVSO and BAA report formatters.
 def _observation_from_summary(row: dict) -> dict:
+    require_reportable_observation(row)
     chart_ctx = _chart_context(row)
     check_mag = _compute_check_mag(row.get("comp_rows") or [], chart_ctx.get("check_source_id"))
     notes = [

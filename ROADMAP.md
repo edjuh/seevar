@@ -11,6 +11,13 @@
 This roadmap records where SeeVar has been, where it is now, and what must
 be hardened next.
 
+Native photometry (October 2026): CSV quicklook ingestion, per-scope postflight
+association, relative-curve comparison and PEM-authenticated diagnostics are
+implemented. Live S30-Pro/S50-Pro capture, timestamp interpretation, passband,
+linearity and API activation/download still require validation. Native output
+does not satisfy the accepted-science or AAVSO/BAA gates. See
+`dev/logic/SEESTAR_NATIVE_PHOTOMETRY.MD` for the validation procedure.
+
 SeeVar began as a helper around existing Seestar tooling and evolved into a
 sovereign observatory pipeline. That evolution was not linear. Some parts
 matured faster than others. The current roadmap reflects a shift from
