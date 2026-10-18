@@ -46,6 +46,15 @@ DEFAULT_SATURATION_CEILING = 60000
 DEFAULT_BAA_OBSTYPE = "CMOS"
 
 
+def require_reportable_observation(obs: dict) -> None:
+    """Keep native quicklooks out of standard reports, including default TG paths."""
+    readiness = obs.get("aavso_ready")
+    if (readiness is False or str(readiness).strip().lower() in {"false", "no", "0"}
+            or str(obs.get("photometric_system", "")).upper() == "SEESTAR_NATIVE"
+            or obs.get("backend") == "seestar_native"):
+        raise ValueError("unverified native photometry is not eligible for AAVSO/BAA reporting")
+
+
 def _default_software_name() -> str:
     try:
         from core.flight.pilot import SWCREATE
@@ -223,6 +232,7 @@ class AAVSOReporter:
         return f"{numeric:.{places}f}"
 
     def _normalize_observation(self, obs: dict, idx: int) -> dict[str, str]:
+        require_reportable_observation(obs)
         target = self._normalize_text(obs.get("target"), f"observations[{idx}].target")
         if bool(obs.get("saturated", False)):
             raise ValueError(f"{target} is marked saturated and must not be exported")
@@ -267,6 +277,8 @@ class AAVSOReporter:
         ]
 
     def render_report_text(self, observations: list[dict], validate: bool = True) -> str:
+        for obs in observations:
+            require_reportable_observation(obs)
         rows = self.validate_report(observations) if validate else observations
 
         lines = list(self._header_lines())
@@ -357,6 +369,8 @@ class BAAModifiedExtendedReporter(AAVSOReporter):
         ]
 
     def render_report_text(self, observations: list[dict], validate: bool = True) -> str:
+        for obs in observations:
+            require_reportable_observation(obs)
         rows = self.validate_report(observations) if validate else observations
         lines = list(self._header_lines())
         for row in rows:
@@ -427,6 +441,7 @@ class BAACCDReporter(AAVSOReporter):
         return super()._load_observer_code()
 
     def _normalize_baa_observation(self, obs: dict, idx: int) -> dict:
+        require_reportable_observation(obs)
         target = self._normalize_text(obs.get("target"), f"observations[{idx}].target")
         if bool(obs.get("saturated", False)):
             raise ValueError(f"{target} is marked saturated and must not be exported")

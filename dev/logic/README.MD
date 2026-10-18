@@ -33,6 +33,7 @@ postflight, oversight, and science rules.
 | `FLIGHT.MD` | Per-target sovereign flight execution doctrine |
 | `POSTFLIGHT.MD` | Canonical `P1-P8` postflight science chain |
 | `PHOTOMETRICS.MD` | Differential photometry standards, assumptions, and hardening roadmap |
+| `SEESTAR_NATIVE_PHOTOMETRY.MD` | Native CSV quicklooks, PEM diagnostics and live validation |
 | `PREFLIGHT.MD` | Go/No-Go pillars and nightly planning doctrine |
 | `CADENCE.MD` | Scientific cadence policy |
 | `AAVSO_LOGIC.MD` | AAVSO targeting, identifiers, reporting conventions |
@@ -88,12 +89,14 @@ Postflight now follows the sovereign `P1-P8` chain:
 ### Scientific boundary
 
 Flight proves:
-- a trustworthy raw frame was captured
+- the target chain reached a trustworthy raw capture
 
 Postflight proves:
-- that the frame supports trustworthy science
+- that the target stack supports trustworthy science
 
 That boundary must remain clean.
+Target proof rows are written to `data/flight_runs/`. Multi-frame targets must
+produce one stacked accepted product unless explicitly configured otherwise.
 
 ---
 
