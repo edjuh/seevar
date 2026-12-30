@@ -4,8 +4,8 @@ Objective: define the safe SeeVar use of optional SSH access on owned Seestar sc
 
 ## Scope
 
-SSH is for diagnostics and controlled file exchange only. SeeVar should keep normal
-flight control on Alpaca/RPC paths unless a specific tool states otherwise.
+SSH is for diagnostics and controlled file exchange only. Normal flight control on
+DEV uses Seestar_alp.
 
 ## Useful Paths
 
@@ -30,25 +30,11 @@ python3 dev/tools/telescope/seestar_ssh_probe.py --host 192.168.178.251
 The probe reports OS/kernel, MAC/IP state, storage, `.ZWO` files, `view_plan.json`
 summary, and onboard astrometry indexes.
 
-## Seestar Proxy
+## Seestar_alp on DEV
 
-`seestar-proxy` is installed on the DEV RPI as `/home/ed/bin/seestar-proxy`.
-It is configured as user-systemd services with discovery disabled and non-standard
-ports, so it does not hijack normal Seestar app discovery.
-
-| Scope | Service | Dashboard | Control | Imaging |
-| --- | --- | --- | --- | --- |
-| Wilhelmina | `seestar-proxy@wilhelmina.service` | `http://192.168.178.57:14090` | `192.168.178.57:14700` | `192.168.178.57:14800` |
-| Anna | `seestar-proxy@anna.service` | `http://192.168.178.57:24090` | `192.168.178.57:24700` | `192.168.178.57:24800` |
-
-```bash
-systemctl --user start seestar-proxy@anna.service
-systemctl --user stop seestar-proxy@anna.service
-systemctl --user status seestar-proxy@anna.service
-```
-
-Use the proxy for diagnostics, protocol recording, and multi-client testing. Keep
-SeeVar production flight paths on Alpaca/RPC until proxy behavior has been tested.
+Seestar_alp is configured to connect directly to each telescope's LAN IP. The
+proxy services and Anna's local TCP redirects have been removed from DEV. Alp
+starts independently of the former proxy routing service.
 
 ## APK PEM
 
