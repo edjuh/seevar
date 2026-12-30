@@ -24,19 +24,7 @@ from core.utils.env_loader import effective_fleet_mode, live_available_scopes, l
 from core.ledger_manager import calculate_cadence, load_ledger
 from core.flight.exposure_planner import plan_exposure, DEFAULT_BORTLE
 
-try:
-    from core.preflight.horizon import required_altitude, clearance_margin, horizon_altitude, horizon_summary
-except ImportError:
-    from core.preflight.horizon import horizon_altitude
-
-    def required_altitude(az: float, clearance_margin_deg: float = 0.0) -> float:
-        return horizon_altitude(az) + max(0.0, float(clearance_margin_deg))
-
-    def clearance_margin(az: float, alt: float, clearance_margin_deg: float = 0.0) -> float:
-        return float(alt) - required_altitude(az, clearance_margin_deg=clearance_margin_deg)
-
-    def horizon_summary() -> dict:
-        return {"uses_profile": False, "science_floor_deg": 15.0, "obstruction_count": 0}
+from core.preflight.site_limits import clearance_margin, horizon_altitude, horizon_summary, required_altitude
 
 DATA_DIR = PROJECT_ROOT / "data"
 CATALOG_DIR = PROJECT_ROOT / "catalogs"
@@ -698,7 +686,7 @@ def run_funnel():
     print(f"[=] Final tonight-plan count    : {len(ordered)}")
     print(
         "[=] Horizon model               : "
-        f"{'profile+safety' if horizon_info.get('uses_profile') else 'safety'} "
+        "configured site limits "
         f"floor={float(horizon_info.get('science_floor_deg', 0.0)):.1f}° "
         f"boxes={int(horizon_info.get('obstruction_count', 0))}"
     )

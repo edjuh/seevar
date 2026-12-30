@@ -19,7 +19,6 @@ The application stack is a strict, linear 3-Phase State Machine.
   * **Cadence Logic:** Target priority is calculated using the **1/20th Period Rule** (Miras 5-10d, SRs 3-5d).
   * **AAVSO Throttling:** API calls must respect a strict **188.4s (Pi-Minute) delay**. Do not reduce.
   * **Exposure Planning:** Per-target exposure via `exposure_planner.plan_exposure(get_target_mag(name))`. No hardcoded exposure times.
-  * **Horizon Veto:** All targets gated against `data/horizon_mask.json` — 360° per-degree profile derived from site photos. West (240°–300°) blocked by own building.
 * **Phase 2: The Handover (The Gatekeeper)**
   * **System Audit:** 5-minute loop validating weather, disk vitals, and plan integrity. Passes control (GREEN) or scrubs mission (RED).
 * **Phase 3: Flight (The Acquisition Loop)**
@@ -67,5 +66,4 @@ See `logic/PHOTOMETRICS.MD` for full rationale and roadmap.
 * **Science First:** No target is integrated without a matching sequence in `data/sequences/comp_stars/`.
 * **Path Awareness:** All logic resolves paths via `PROJECT_ROOT` from `__file__`. Config at `~/seevar/config.toml`.
 * **VSX Cache:** `data/vsx_catalog.json` — 723 targets, incremental save, caller=REDA on all requests.
-* **Horizon Mask:** `data/horizon_mask.json` — 360° profile, SE–S corridor is prime science window (min_alt 12°).
 * **Gaia Cache:** `data/gaia_cache/` — per-field JSON, keyed by ra/dec rounded to 0.1°.

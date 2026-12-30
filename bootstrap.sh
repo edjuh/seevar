@@ -241,17 +241,6 @@ function create_directory_structure {
     fi
   done
 
-  if [ ! -f "$SEEVAR_DIR/data/horizon_mask.json" ]; then
-    python3 -c "
-import json
-profile = {str(az): 15.0 for az in range(360)}
-data = {'profile': profile, 'source': 'default_flat', 'note': 'Flat 15 degree default — replace with camera scan at first light'}
-with open('$SEEVAR_DIR/data/horizon_mask.json', 'w') as f:
-    json.dump(data, f, indent=2)
-"
-    info "Seeded flat horizon mask (15 degrees all-round)"
-  fi
-
   info "Directory structure ready."
 }
 

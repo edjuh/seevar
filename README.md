@@ -252,20 +252,9 @@ The dashboard now exposes operator controls for:
 
 `ABORTED` is treated as a hard stop. `RESET` returns the orchestrator to `IDLE` so the system can be re-armed cleanly.
 
-### Horizon Scanning
+### Site limits
 
-The active scanner is `core/preflight/horizon_scanner_v2.py`.
-It produces:
-
-- `data/horizon_mask.json`
-- `data/horizon_mask.csv`
-- `data/horizon_mask.png`
-- `data/horizon_frames/` debug artifacts
-
-The scanned profile is advisory geometry, not the last word. SeeVar always
-applies `[location].horizon_limit` and manual obstruction boxes as hard safety
-floors on top of `data/horizon_mask.json`. Use manual boxes for known roofs,
-trees, balcony rails, or any sector where a scanner result is questionable:
+SeeVar applies `[location].horizon_limit` and configured obstruction sectors when planning targets and checking pointing.
 
 ```toml
 [[location.obstructions]]
@@ -277,18 +266,6 @@ min_alt  = 70.0
 
 Wrap-around sectors are supported, for example `az_start = 330` and
 `az_end = 20`.
-
-For manual cleanup of `data/horizon_mask.json`, run the local Flask editor:
-
-```bash
-cd ~/seevar
-/home/ed/seevar/.venv/bin/python dev/tools/horizon/horizon_profile_editor.py \
-  --host 0.0.0.0 \
-  --port 5060
-```
-
-Open `http://<pi-address>:5060/`. The editor writes timestamped backups before
-saving and can export a simple `horizon.txt` for inspection.
 
 If postflight appears stuck on a bad field, check `logs/accountant.log`.
 Plate solving is capped by `[postflight]`:
@@ -333,48 +310,6 @@ bound while still leaving recent frames available on the dashboard.
 
 The latest verification frame can be viewed through the dashboard endpoint
 `/preview/verify.jpg`.
-
-It can export two different Stellarium artifacts:
-
-- a polygonal horizon package for mathematically correct obstruction geometry
-- a spherical panorama package for visual context
-
-The polygonal package contains:
-
-- `horizon.txt`
-- `landscape.ini`
-- `location.json`
-- `readme.txt`
-
-The spherical panorama package contains:
-
-- `panorama.png`
-- `horizon.txt`
-- `landscape.ini`
-- `location.json`
-- `readme.txt`
-
-For the visual package, prefer real RGB photos or videos over scanner luma frames.
-See `core/preflight/stellarium_panorama_from_media.py` for building a panorama zip
-from normal JPEG/MP4 inputs, or `core/preflight/stellarium_panorama_capture.py`
-for a guided capture flow that can switch the Seestar into `scenery` mode and
-pull newly saved JPEGs from a mounted Seestar media share (default mount:
-`~/seevar/s30_storage`) or directly from an `smb://...` Seestar share URI.
-The capture flow now watches for a newly written scenery file by default and
-supports a fixed azimuth correction for mounts whose reported headings are offset.
-
-Example:
-
-```bash
-cd ~/seevar
-/home/ed/seevar/.venv/bin/python core/preflight/horizon_scanner_v2.py \
-  --ip 192.168.8.11 \
-  --output /home/ed/seevar/data/horizon_mask.json \
-  --stellarium-zip /home/ed/seevar/data/stellarium/SeeVar_JO22hj.zip \
-  --stellarium-name "SeeVar JO22hj Polygon" \
-  --stellarium-panorama-zip /home/ed/seevar/data/stellarium/SeeVar_JO22hj_panorama.zip \
-  --stellarium-panorama-name "SeeVar JO22hj Panorama"
-```
 
 ## Documentation
 

@@ -1,7 +1,6 @@
 # SeeVar Dev Tools
 
 - `reports/`: AAVSO/BAA staging, submission probes, and campaign pulls.
-- `horizon/`: Horizon-mask audits, editor, installers, and panorama packaging.
 - `telescope/`: Live telescope diagnostics, PEM-auth probes, SSH probes, pre-alignment, RPC, SSC schedule injection, and widefield solve helpers.
 - `ops/`: Cleanup and session triage tools that do not steer hardware.
 

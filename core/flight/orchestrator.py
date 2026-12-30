@@ -49,11 +49,7 @@ from core.flight.fsm import SovereignFSM
 import core.ledger_manager as ledger_manager
 from core.hardware.live_battery import poll_battery_snapshot
 
-try:
-    from core.preflight.horizon import required_altitude
-except Exception:
-    def required_altitude(az: float, clearance_margin_deg: float = 0.0) -> float:
-        return 15.0 + max(0.0, float(clearance_margin_deg))
+from core.preflight.site_limits import required_altitude
 
 LOG_DIR = PROJECT_ROOT / "logs"
 LOG_DIR.mkdir(parents=True, exist_ok=True)

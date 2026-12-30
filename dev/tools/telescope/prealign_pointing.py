@@ -32,9 +32,9 @@ from alpaca.camera import Camera
 
 from core.flight.pilot import AcquisitionTarget, DiamondSequence
 from core.flight.pointing_model import build_pointing_model, normalize_ra_hours, save_pointing_model
-import core.preflight.horizon_scanner_v2 as hv2
-from core.preflight.horizon import required_altitude
+from core.preflight.site_limits import required_altitude
 from core.utils.env_loader import load_config, selected_scope, scope_file_tag
+from dev.tools.telescope import wide_camera_alpaca as widecam
 
 
 WIDE_CAMERA_NUM = 1
@@ -74,7 +74,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--exposure-sec", type=float, default=5.0, help="Alignment frame exposure in seconds.")
     parser.add_argument("--min-alt", type=float, default=35.0, help="Minimum geometric altitude for alignment stars.")
     parser.add_argument("--max-alt", type=float, default=82.0, help="Avoid stars above this altitude where mount geometry can be unstable.")
-    parser.add_argument("--clearance-margin", type=float, default=8.0, help="Extra degrees above the SeeVar horizon mask.")
+    parser.add_argument("--clearance-margin", type=float, default=8.0, help="Extra degrees above the configured site limits.")
     parser.add_argument("--min-az-separation", type=float, default=45.0, help="Prefer stars separated by at least this azimuth.")
     parser.add_argument("--max-stars", type=int, default=8, help="Maximum candidate stars to attempt.")
     parser.add_argument("--max-age-hours", type=float, default=12.0, help="How long the generated pointing model remains valid.")
@@ -250,14 +250,14 @@ def capture_wide_alignment_frame(target: AcquisitionTarget, args: argparse.Names
     try:
         camera = Camera(f"{host}:{args.port}", int(args.wide_camera_num))
         camera.Connected = True
-        hv2.ALPACA_CAMERA_BASE = f"http://{host}:{args.port}/api/v1/camera/{int(args.wide_camera_num)}"
-        hv2.GAIN_WIDE = int(args.wide_gain)
-        hv2.configure_camera(camera)
-        if not hv2.probe_wide_camera(camera, hv2.CLIENT_ID_DEFAULT):
+        camera_base_url = f"http://{host}:{args.port}/api/v1/camera/{int(args.wide_camera_num)}"
+        widecam.configure_camera(camera, gain=int(args.wide_gain))
+        if not widecam.probe_camera(camera, camera_base_url, widecam.CLIENT_ID_DEFAULT):
             raise RuntimeError("wide camera probe failed")
-        image = hv2.capture_image(
+        image = widecam.capture_image(
             camera,
-            hv2.CLIENT_ID_DEFAULT,
+            camera_base_url,
+            widecam.CLIENT_ID_DEFAULT,
             float(args.wide_exposure_sec),
             timeout=max(20.0, float(args.wide_exposure_sec) + 10.0),
             download_timeout=max(20.0, float(args.wide_exposure_sec) + 10.0),
@@ -266,7 +266,7 @@ def capture_wide_alignment_frame(target: AcquisitionTarget, args: argparse.Names
             image = image[:, :, 1]
         return write_wide_alignment_fits(image, target, host, scope_tag)
     finally:
-        hv2.disconnect_safely(camera, None)
+        widecam.disconnect_safely(camera)
 
 
 # Solve a wide-camera fallback frame using loose scale constraints.

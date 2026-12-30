@@ -27,10 +27,10 @@ from astropy.coordinates import SkyCoord
 from astropy.io import fits
 import astropy.units as u
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-import core.preflight.horizon_scanner_v2 as hv2
+from dev.tools.telescope import wide_camera_alpaca as widecam
 from core.utils.env_loader import DATA_DIR, load_config, selected_scope, selected_scope_host, scope_file_tag
 
 
@@ -186,19 +186,20 @@ def connect_devices(host: str, port: int, camera_num: int, telescope_num: int, g
     telescope.Connected = True
     camera.Connected = True
 
-    hv2.ALPACA_CAMERA_BASE = f"http://{host}:{port}/api/v1/camera/{camera_num}"
-    hv2.GAIN_WIDE = gain
-    hv2.configure_camera(camera)
-    if not hv2.probe_wide_camera(camera, hv2.CLIENT_ID_DEFAULT):
+    camera_base_url = f"http://{host}:{port}/api/v1/camera/{camera_num}"
+    widecam.configure_camera(camera, gain=gain)
+    if not widecam.probe_camera(camera, camera_base_url, widecam.CLIENT_ID_DEFAULT):
         raise RuntimeError("Wide camera probe failed")
+    camera._wide_camera_base_url = camera_base_url
     return telescope, camera
 
 
 # Capture one real wide-camera frame through the fast Alpaca imagebytes path.
 def capture_wide_frame(camera: Camera, exposure_sec: float) -> np.ndarray:
-    image = hv2.capture_image(
+    image = widecam.capture_image(
         camera,
-        hv2.CLIENT_ID_DEFAULT,
+        camera._wide_camera_base_url,
+        widecam.CLIENT_ID_DEFAULT,
         exposure_sec,
         timeout=max(20.0, exposure_sec + 10.0),
         download_timeout=max(20.0, exposure_sec + 10.0),
@@ -265,7 +266,7 @@ def solve_wide_frame(fits_path: Path, hint: SolveHint | None, args: argparse.Nam
 
 # Disconnect hardware cleanly so the test does not leave the wide camera occupied.
 def disconnect_safely(camera: Camera | None, telescope: Telescope | None) -> None:
-    hv2.disconnect_safely(camera, telescope)
+    widecam.disconnect_safely(camera, telescope)
 
 
 # Execute one end-to-end wide-field capture and optional solve.

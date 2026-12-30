@@ -60,19 +60,12 @@
 | core/preflight/fog_monitor.py | 1.0.1 | Infrared sky-clarity monitor using MLX90614 to prevent imaging in fog. Acts as a safety gate for photometry. |
 | core/preflight/gps.py | 1.5.1 | Bi-directional GPS provider with lazy initialization. Reads from RAM status and actively syncs to config.toml via Vau... |
 | core/preflight/hardware_audit.py | 3.0.0 | Alpaca REST hardware audit — reads telescope and camera state via port 32323. Exports hardware_telemetry.json for das... |
-| core/preflight/horizon.py | 2.1.1 | Veto and score targets based on local obstructions using Az/Alt mapping. |
-| core/preflight/horizon_scanner_v2.py | 2.0.7 | Rooftop-aware daytime horizon scanner using burst-median wide-camera frames and vectorized skyline detection for balc... |
-| core/preflight/horizon_stellarium_export.py | 1.1.0 | Export SeeVar horizon_mask.json into a Stellarium-ready polygonal landscape zip containing horizon.txt, landscape.ini... |
-| core/preflight/horizon_stellarium_panorama.py | 1.0.0 | Build a spherical Stellarium landscape zip from horizon scanner v2 frame captures. This is a visual panorama package,... |
 | core/preflight/ledger_manager.py | 2.3.1 | Applies cadence history to the canonical nightly plan while preserving nightly-planner metadata and contract. |
 | core/preflight/librarian.py | 4.3.0 | The Single Source of Truth. Parses raw AAVSO haul, checks for VSP charts, and writes the Federation Catalog. |
 | core/preflight/nightly_planner.py | 2.7.7 | Builds the canonical nightly plan in data/tonights_plan.json using astronomical dark, local horizon clearance, and Al... |
-| core/preflight/panorama_calibration.py | 1.1.0 | Shared compass calibration helpers for panorama capture and Stellarium panorama layout. |
 | core/preflight/preflight_checklist.py | 2.0.0 | Sovereign preflight gate — verifies hardware is alive and at zero-state before flight. Uses camera_control.CameraCont... |
 | core/preflight/schedule_compiler.py | 1.1.1 | Translates canonical tonights_plan.json into a native SSC JSON payload while preserving planner ordering and metadata. |
 | core/preflight/state_flusher.py | 1.1.1 | Preflight utility to flush stale system state and reset the dashboard to IDLE before a new flight. |
-| core/preflight/stellarium_panorama_capture.py | 1.6.0 | Capture a real visual panorama while slewing around the horizon. Supports either direct RTSP snapshots or pulling fre... |
-| core/preflight/stellarium_panorama_from_media.py | 1.4.0 | Build a spherical Stellarium panorama package from normal RGB photos or a video capture. This is the visual path and... |
 | core/preflight/target_evaluator.py | 1.2.1 | Audits canonical nightly artifacts for freshness and quantity to update dashboard UI with funnel-aware counts. |
 | core/preflight/vsx_catalog.py | 2.4.0 | Fetch magnitude ranges from AAVSO VSX for all campaign targets, cache them safely, and serve target magnitudes effici... |
 | core/preflight/weather.py | 1.8.0 | Tri-source weather consensus daemon providing dark-window timing and hard-abort imaging veto state for preflight and... |
@@ -120,9 +113,6 @@
 | dev/tests/postflight/test_tcrb_s30_s50_field.py | 1.0.0 | Rehearse postflight on T CrB-inspired synthetic S30 and S50 fields. |
 | dev/tools/reports/aavso_reporter_test.py | 1.0.0 | Generate a small dummy AAVSO Extended Format report for WebObs preview testing, or the BAA-modified AAVSO Extended va... |
 | dev/tools/ops/clean_postflight_remnants.py | N/A | Dry-run-first cleanup tool for transient astrometry solver products in SeeVar data directories. |
-| dev/tools/horizon/horizon_audit.py | 1.0.1 | Audit tonights_plan.json against the real camera-scanned horizon mask. Shows how many targets are observable tonight... |
-| dev/tools/horizon/install_horizon_mask.py | N/A | Install a candidate horizon_mask.json into the SeeVar runtime data dir with a timestamped backup of any existing mask. |
-| dev/tools/horizon/package_sector_panorama.py | N/A | Package a pre-stitched panorama sector plus a SeeVar horizon mask into the conservative Stellarium spherical landscap... |
 | dev/tools/telescope/prealign_pointing.py | 1.0.0 | Build a quick SeeVar software pointing model from 2-3 bright plate-solved alignment stars before starting a science s... |
 | dev/tools/telescope/rpc_client.py | 2.0.1 | Interactive JSON-RPC client for Seestar port 4700 using pre-built sovereign payloads. |
 | dev/tools/ops/session_triage.py | N/A | Summarise the last SeeVar observing session from logs, ledger, plan, and data buffers without touching telescope state. |
