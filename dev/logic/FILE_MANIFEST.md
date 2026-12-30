@@ -55,8 +55,7 @@
 | core/preflight/aavso_fetcher.py | 1.6.8 | Haul AAVSO targets with nested dictionary support and strict error-message reporting. |
 | core/preflight/audit.py | 1.4.0 | Enforces scientific cadence (1/20th rule) by properly parsing ledger dictionaries. |
 | core/preflight/chart_fetcher.py | 1.4.2 | Step 2 - Fetch AAVSO VSP comparison star sequences. FOV fixed at 180' (VSP maglimit 15 requires FOV <= 180'). The S30... |
-| core/preflight/disk_monitor.py | 1.1.2 | Verifies storage availability. Respects location context: NAS is only audited when on the Home Grid. |
-| core/preflight/disk_usage_monitor.py | 1.1.1 | Monitor S30 internal storage via SMB mount and update system state with Go/No-Go veto. |
+| core/preflight/disk_monitor.py | 1.2.0 | Read-only free-space check for configured storage and the local buffer. |
 | core/preflight/fog_monitor.py | 1.0.1 | Infrared sky-clarity monitor using MLX90614 to prevent imaging in fog. Acts as a safety gate for photometry. |
 | core/preflight/gps.py | 1.5.1 | Bi-directional GPS provider with lazy initialization. Reads from RAM status and actively syncs to config.toml via Vau... |
 | core/preflight/hardware_audit.py | 3.0.0 | Alpaca REST hardware audit — reads telescope and camera state via port 32323. Exports hardware_telemetry.json for das... |

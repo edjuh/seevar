@@ -2,86 +2,63 @@
 # -*- coding: utf-8 -*-
 """
 Filename: core/preflight/disk_monitor.py
-Version: 1.1.2
-Objective: Verifies storage availability. Respects location context: NAS is only audited when on the Home Grid.
+Version: 1.2.0
+Objective: Report free space on the configured primary storage and local buffer.
 """
 
-import os
 import shutil
 import sys
-import tomllib
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-CONFIG_PATH = PROJECT_ROOT / "config.toml"
-sys.path.append(str(PROJECT_ROOT))
-from core.flight.vault_manager import VaultManager
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from core.utils.env_loader import DATA_DIR, load_config
+
 
 class DiskMonitor:
     def __init__(self):
-        self.vault = VaultManager()
-        
+        storage = load_config().get("storage", {})
+        default_buffer = DATA_DIR / "local_buffer"
+        self.buffer_dir = Path(storage.get("lifeboat_dir") or default_buffer).expanduser()
+        self.primary_dir = Path(storage.get("primary_dir") or self.buffer_dir).expanduser()
+        source_dir = storage.get("source_dir")
+        self.source_dir = Path(source_dir).expanduser() if source_dir else None
+
+    @staticmethod
+    def _check_space(path: Path) -> float | None:
+        if not path.is_dir():
+            return None
         try:
-            with open(CONFIG_PATH, "rb") as f:
-                self.config = tomllib.load(f)
-        except Exception:
-            self.config = {}
+            usage = shutil.disk_usage(path)
+        except OSError:
+            return None
+        return 100 * usage.free / usage.total if usage.total else None
 
-        self.storage_cfg = self.config.get("storage", {})
-        self.net_cfg = self.config.get("network", {})
-        self.loc_cfg = self.config.get("location", {})
-        
-        self.nas_dir = self.storage_cfg.get("primary_dir", "/mnt/astro_nas/organized_fits")
-        self.usb_dir = self.storage_cfg.get("source_dir", "")
-        
-        # Grid Check (Strictly dynamic fallbacks)
-        self.home_grid = self.net_cfg.get("home_grid", "NONE").upper()
-        self.current_grid = self.loc_cfg.get("maidenhead", "UNKNOWN").upper()
+    def check_vitals(self) -> dict[str, str]:
+        status = []
+        severity = 0
+        paths = {
+            self.buffer_dir: "BUFFER",
+            self.primary_dir: "STORAGE" if self.primary_dir == self.buffer_dir else "PRIMARY",
+        }
+        if self.source_dir is not None:
+            paths.setdefault(self.source_dir, "SOURCE")
 
-    def _check_space(self, path):
-        if not os.path.exists(path):
-            return False, 0.0
-        try:
-            total, used, free = shutil.disk_usage(path)
-            if total == 0:
-                return False, 0.0
-            return True, (free / total) * 100
-        except Exception:
-            return False, 0.0
-
-    def check_vitals(self):
-        usb_ok, usb_free = self._check_space(self.usb_dir)
-        led = "led-green"
-        status_text = []
-
-        # 1. NAS Logic (Only if on Home Grid and we actually have a valid grid)
-        if self.home_grid != "NONE" and self.current_grid.startswith(self.home_grid[:4]):
-            nas_ok, nas_free = self._check_space(self.nas_dir)
-            if not nas_ok:
-                led = "led-red"
-                status_text.append("NAS: ERR")
-            elif nas_free < 5.0:
-                led = "led-red"
-                status_text.append(f"NAS: {int(nas_free)}%!")
+        for path, label in paths.items():
+            free = self._check_space(path)
+            if free is None:
+                severity = 2
+                status.append(f"{label}: ERR")
+            elif free < 5:
+                severity = 2
+                status.append(f"{label}: {int(free)}%!")
             else:
-                if nas_free < 20.0 and led != "led-red": led = "led-orange"
-                status_text.append(f"NAS: {int(nas_free)}%")
-        else:
-            status_text.append("NAS: OFFSITE")
+                if free < 20:
+                    severity = max(severity, 1)
+                status.append(f"{label}: {int(free)}%")
+        return {"status": " | ".join(status), "led": ("led-green", "led-orange", "led-red")[severity]}
 
-        # 2. USB/Buffer Logic (Always checked)
-        if not usb_ok:
-            led = "led-red"
-            status_text.append("USB: ERR")
-        elif usb_free < 5.0:
-            led = "led-red"
-            status_text.append(f"USB: {int(usb_free)}%!")
-        else:
-            if usb_free < 20.0 and led != "led-red": led = "led-orange"
-            status_text.append(f"USB: {int(usb_free)}%")
-
-        return {"status": " | ".join(status_text), "led": led}
 
 if __name__ == "__main__":
-    monitor = DiskMonitor()
-    print(monitor.check_vitals())
+    print(DiskMonitor().check_vitals())

@@ -30,9 +30,9 @@ All checks must return GREEN. Any RED = scrub.
 
 | Pillar | Script | Check |
 |--------|--------|-------|
-| 1 — Storage | `core/preflight/disk_monitor.py` | Local buffer + RAID1 space |
+| 1 — Storage | `core/preflight/disk_monitor.py` | Read-only check of configured primary storage, the local buffer, and any configured source |
 | 2 — Hardware | `core/preflight/preflight_checklist.py` | Alpaca management API on port 32323 |
-| 3 — Time | `core/utils/gps_monitor.py` | GPS lock + PPS clock offset < 0.5s |
+| 3 — Time | Host clock | Fixed-site operation uses the host clock; GPS is optional |
 | 4 — Weather | `core/preflight/weather.py` | Tri-source consensus, imaging_go flag |
 | 5 — Fog | `core/preflight/fog_monitor.py` | MLX90614 IR sky temperature |
 
