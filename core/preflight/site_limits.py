@@ -1,4 +1,8 @@
-"""Configured minimum altitudes for planning and pointing."""
+"""
+Filename: core/preflight/site_limits.py
+Version: 1.0.0
+Objective: Apply configured minimum altitudes for planning and pointing.
+"""
 
 from functools import lru_cache
 
