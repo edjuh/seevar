@@ -1,7 +1,7 @@
 # 🤖 SEEVAR: THE STATE MACHINE
 
 > **Objective:** Deterministic hardware transitions for AAVSO acquisition
-> via ASCOM Alpaca REST on port 32323.
+> in the direct Alpaca pilot. For DEV’s Seestar_alp path, see [the hardware protocol](API_PROTOCOL.MD).
 > **Version:** 5.0.0 (Sovereign A1-A12)
 > **Path:** `dev/logic/STATE_MACHINE.MD`
 

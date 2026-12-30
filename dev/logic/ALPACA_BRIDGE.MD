@@ -3,18 +3,9 @@
 > **Version:** 2.0.0
 > **Path:** `dev/logic/ALPACA_BRIDGE.MD`
 
-## Role (Post-Alpaca Breakthrough, 2026-03-30)
+## Native driver
 
-The ZWO official ASCOM Alpaca driver is the **primary and sole** control
-interface for all science acquisition. It runs inside the Seestar firmware
-on port 32323, exposed via standard HTTP REST.
-
-No phone app required. No session master lock. No JSON-RPC encryption.
-No seestar_alp middleware.
-
-Confirmed working: slew, track, park, unpark, expose, gain control,
-filter wheel, image download — all without any ZWO cooperation or
-special developer access.
+This device map describes ZWO’s native ASCOM Alpaca driver as observed on Wilhelmina in March 2026. Its HTTP listener is on telescope port `32323` when available. See [the protocol guide](API_PROTOCOL.MD) for DEV’s separate Seestar_alp interface.
 
 ## Device Map (Alpaca v1.2.0-3)
 
@@ -32,17 +23,8 @@ special developer access.
 
 | Port | Host | Protocol | Purpose |
 |------|------|----------|---------|
-| `32323` | `<telescope_ip>` | HTTP REST (Alpaca) | **All hardware control and science acquisition** |
-| `4700` | `<telescope_ip>` | TCP event stream | Battery/charger telemetry via WilhelminaMonitor |
-
-Port 4700 is retained read-only for battery_pct and charger_status,
-which are not exposed via Alpaca. WilhelminaMonitor listens passively.
-No commands are sent to port 4700.
-
-Ports `4801` and `4800` are not production science-control paths.
-Ports `5432` and `5555` may exist on the DEV RPI when `seestar_alp` is
-running as a diagnostics/API workbench, but they are not the normal flight
-control path.
+| `32323` | `<telescope_ip>` | HTTP REST (Alpaca) | Direct telescope control when available |
+| `4700` | `<telescope_ip>` | TCP device protocol and events | Used by Seestar_alp on DEV |
 
 ## Alpaca REST Conventions
 
@@ -77,7 +59,7 @@ All Alpaca client classes live in `core/flight/pilot.py` v3.0.0:
 - **Image download speed:** ~33s for 8.3MP via JSON imagearray. Binary
   ImageBytes transfer (Alpaca v3) not yet confirmed on ZWO firmware.
 - **LastExposureDuration:** Not implemented in driver. Use requested duration.
-- **SiteElevation:** Not implemented. Set via GPS in FITS header.
+- **SiteElevation:** Not implemented. Use the configured site for FITS metadata.
 - **SupportedActions:** Empty — no custom plan upload yet (see tom-dd132's
   ZWO forum proposal for future UploadSeestarPlan action).
 - **Battery/charger:** Not available via Alpaca. Read from port 4700 event stream.

@@ -8,7 +8,7 @@
 1. **No "Vibe-Coding":** All logic must map directly to the defined schemas and protocols in `~/seevar/dev/logic/`. No guessing API endpoints or hardware states.
 2. **Infrastructure as Code (IaC):** Python 3.13.5 environment is strictly locked via `bootstrap.sh` and `requirements.txt`.
 3. **The "Garmt" Header Standard:** Every script must contain a PEP 257 docstring stating: Filename, Version, and a single-sentence Objective.
-4. **The Alpaca Principle:** All hardware control uses the official ZWO ASCOM Alpaca REST API on port 32323. No proprietary TCP. No phone app. No session master lock.
+4. **Hardware interfaces:** Use the endpoint for the deployment. See [the hardware protocol](API_PROTOCOL.MD) for native Alpaca and DEV’s Seestar_alp setup.
 5. **Guiding Principle:** "Do not live in the moment. Plan for the astronomical night."
 6. **Deploy via Heredoc:** All new or modified files are deployed to the Pi via bash heredoc scripts. No manual editing on the Pi. Scripts are idempotent where possible.
 
@@ -22,12 +22,12 @@ The application stack is a strict, linear 3-Phase State Machine.
 * **Phase 2: The Handover (The Gatekeeper)**
   * **System Audit:** 5-minute loop validating weather, disk vitals, and plan integrity. Passes control (GREEN) or scrubs mission (RED).
 * **Phase 3: Flight (The Acquisition Loop)**
-  * **Control Path:** Alpaca REST on port 32323 — telescope, camera, filter wheel, focuser, dew heater. All confirmed working 2026-03-30.
+  * **Control Path:** The native Alpaca tests were confirmed on 2026-03-30. DEV has since used Seestar_alp for telemetry and schedule staging.
   * **Action:** Orchestrator commands slew, expose, download. FITS to Active Storage Path.
 
 ## 📡 3. Hardware & Network Logic
 * **Seestar S30-Pro (Wilhelmina):**
-  * **Alpaca REST:** Port 32323, v1.2.0-3 — 7 devices exposed
+  * **Historical Alpaca device map:** Port 32323, v1.2.0-3 — 7 devices observed in March 2026
   * **Telescope #0:** Slew, track, park, unpark, pulse guide
   * **Camera #0 (Telephoto):** IMX585, 3840×2160, 2.9µm pixels, gain 0-600
   * **Camera #1 (Wide Angle):** IMX586, 3840×2160 — context/finder
@@ -45,8 +45,7 @@ The application stack is a strict, linear 3-Phase State Machine.
   * **Thermal:** Mandatory Park at **> 55.0°C** (from Alpaca CCD temperature)
   * **Leveling:** Mandatory Pre-flight FAIL at **> 1.5° (Science-grade cutoff)**
 * **Temporal & Positional Awareness:**
-  * **Time:** GPS PPS (`/dev/pps0`) via `chrony`. Pre-flight FAILS if offset > 0.5s.
-  * **Location:** Live GPS data writes strictly to RAM (`/dev/shm/env_status.json`) to prevent SD wear.
+  * **Time and location:** Fixed-site operation uses the host clock and configured site. GPS telemetry remains optional.
 
 ## 🔬 4. Photometry Stack
 See `logic/PHOTOMETRICS.MD` for full rationale and roadmap.

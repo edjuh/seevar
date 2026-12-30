@@ -18,14 +18,9 @@ All new logic must fall into one of these pillars:
 2. FLIGHT: hardware orchestration and acquisition via Alpaca-native control
 3. POSTFLIGHT: solved astrometry, dark-calibrated photometry, and reporting
 
-## 3. Protocol Reality
-SeeVar’s current hardware control path is:
+## 3. Hardware interfaces
 
-- primary control: Alpaca HTTP on port `32323`
-- discovery: Alpaca UDP beacon on port `32227`
-- legacy/event paths may still exist in old notes, but are not the primary control doctrine
-
-Do not write new code against the old “TCP 4700 as main control path” assumption.
+Use the endpoints documented in [the hardware protocol](logic/API_PROTOCOL.MD). Keep firmware-specific behavior behind the device interface.
 
 ## 4. Core Logic Constraints
 - Never hardcode install-specific paths when a project-root-relative or config-based path will do.

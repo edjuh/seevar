@@ -12,8 +12,8 @@
 | ----------------- | --------------------------------------------- |
 | Raspberry Pi      | Pi 4 or Pi 5 recommended                      |
 | SD card           | 16 GB minimum — OS only, no data stored here  |
-| 2 × USB drive     | 256 GB or larger — RAID1 data archive         |
-| USB GPS receiver  | Required for accurate timestamps and location |
+| Observation storage | Local disk or configured NAS with room for FITS |
+| Host clock          | Synchronized system time for FITS timestamps   |
 | Seestar telescope | S30, S30-Pro, or S50                          |
 
 The telescope IP address does not need to be known at install time.
@@ -84,12 +84,7 @@ bash bootstrap.sh
 * Run the telescope questionnaire — model, name, IP
 * Run the site questionnaire — AAVSO credentials, location, optional Telegram and NAS
 * Create the data directory structure and seed empty state files
-* Install and enable the four user-level systemd services:
-
-  * Dashboard
-  * Orchestrator
-  * Weather
-  * GPS
+* Install the dashboard, orchestrator, weather service, and nightly planner timer
 * Run a sanity check
 * Print a summary
 
@@ -124,7 +119,17 @@ python3 core/hardware/fleet_mapper.py
 
 ---
 
-## Step 6 — Run chart_fetcher overnight
+## Step 6 — Check site and storage
+
+Set your observatory coordinates and Maidenhead in the local configuration. Fixed-site operation uses the host clock and does not require a GPS receiver.
+
+Check the configured primary storage and local buffer from the SeeVar checkout:
+
+```bash
+.venv/bin/python -m core.preflight.disk_monitor
+```
+
+## Step 7 — Run chart_fetcher overnight
 
 The seed catalog bundled with SeeVar contains **442 targets** for 40°–60°N.
 You can start observing immediately.
@@ -140,7 +145,7 @@ python3 core/preflight/chart_fetcher.py
 
 ---
 
-## Step 7 — Managing the observatory
+## Step 8 — Managing the observatory
 
 SeeVar runs as **user-level systemd services**:
 
@@ -202,7 +207,6 @@ http://data.astrometry.net/4100/
 ~/seevar/logs/orchestrator.log
 ~/seevar/logs/dashboard.log
 ~/seevar/logs/weather.log
-~/seevar/logs/gps.log
 ```
 
 ---

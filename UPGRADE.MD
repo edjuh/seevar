@@ -69,9 +69,7 @@ Useful checks:
 systemctl --user status seevar-dashboard
 ```
 
-```bash
-curl http://<seestar-ip>:32323/management/apiversions
-```
+For native Alpaca or Seestar_alp reachability checks, use the endpoint for your deployment in the [hardware protocol](dev/logic/API_PROTOCOL.MD).
 
 ## Notes for older installs
 

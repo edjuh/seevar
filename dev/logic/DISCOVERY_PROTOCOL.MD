@@ -6,19 +6,17 @@
 
 ## 1. Network Discovery
 
-Two methods, in priority order:
+Use the discovery method for your [hardware interface](API_PROTOCOL.MD).
 
-### Method A — Direct HTTP probe (preferred)
+### Method A — Native Alpaca HTTP probe
 
-The S30-Pro does not respond to Alpaca UDP discovery on port 32227.
-Use direct HTTP to the known IP on port 32323:
+When the telescope exposes native Alpaca, probe its configured IP on port 32323:
 
 ```bash
 curl http://<telescope_ip>:32323/management/v1/configureddevices
 ```
 
-A 200 response with 7 devices confirms the telescope is alive and Alpaca is operational.
-The IP is read from `config.toml [[seestars]] ip`.
+A successful response lists the native Alpaca devices. On DEV, use `GET /api/v1/devices` on Seestar_alp v2 port `5433` to check the Alp connection independently.
 
 ### Method B — UDP broadcast (fallback for other models)
 
@@ -40,11 +38,6 @@ curl http://<ip>:32323/api/v1/camera/0/cameraxsize?ClientID=42&ClientTransaction
 
 For 1920px models, disambiguate via camera/0/description.
 
-## 3. Grid Detection
+## 3. Fixed-site operation
 
-* **Home Grid**: Check for IP in `192.168.178.0/24`. Mount NAS to `/mnt/astronas/`.
-* **Field Mode**: Fallback to NVMe `lifeboat_dir` if NAS is unreachable.
-
-## 4. Temporal Alignment
-
-Pre-flight fails if system clock offset > 0.5s from GPS PPS.
+Use the configured coordinates and a synchronized host clock. Maidenhead identifies the observing site. The storage monitor checks the configured paths regardless of Maidenhead.
