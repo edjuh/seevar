@@ -530,8 +530,8 @@ SVCEOF
   cat > "$SYSTEMD_DIR/seevar-planner.service" <<SVCEOF
 [Unit]
 Description=SeeVar Nightly Planner
-After=network-online.target seevar-weather.service seevar-gps.service
-Wants=network-online.target seevar-weather.service seevar-gps.service
+After=network-online.target seevar-weather.service
+Wants=network-online.target seevar-weather.service
 
 [Service]
 Type=oneshot
@@ -566,8 +566,8 @@ SVCEOF
   cat > "$SYSTEMD_DIR/seevar-orchestrator.service" <<SVCEOF
 [Unit]
 Description=SeeVar Science Orchestrator
-After=network-online.target seevar-weather.service seevar-gps.service
-Wants=network-online.target seevar-weather.service seevar-gps.service
+After=network-online.target seevar-weather.service
+Wants=network-online.target seevar-weather.service
 StartLimitIntervalSec=300
 StartLimitBurst=5
 
@@ -613,37 +613,12 @@ TimeoutStopSec=10s
 WantedBy=default.target
 SVCEOF
 
-  cat > "$SYSTEMD_DIR/seevar-gps.service" <<SVCEOF
-[Unit]
-Description=SeeVar Continuous GPS Monitor
-After=network-online.target
-Wants=network-online.target
-StartLimitIntervalSec=300
-StartLimitBurst=5
-
-[Service]
-Type=simple
-WorkingDirectory=${SEEVAR_DIR}
-Environment=PYTHONPATH=${SEEVAR_DIR}
-ExecStart=${PYBIN} core/utils/gps_monitor.py
-Restart=always
-RestartSec=10
-StandardOutput=append:${SEEVAR_DIR}/logs/gps.log
-StandardError=append:${SEEVAR_DIR}/logs/gps.err
-
-TimeoutStartSec=30s
-TimeoutStopSec=10s
-
-[Install]
-WantedBy=default.target
-SVCEOF
-
   chmod 644 "$SYSTEMD_DIR"/*.service "$SYSTEMD_DIR"/*.timer
 
   sudo loginctl enable-linger "$(whoami)"
   systemctl --user daemon-reload
 
-  for service in seevar-weather seevar-orchestrator seevar-dashboard seevar-gps; do
+  for service in seevar-weather seevar-orchestrator seevar-dashboard; do
     systemctl --user enable "$service"
     info "Enabled ${service}"
   done
@@ -651,7 +626,7 @@ SVCEOF
   info "Enabled seevar-planner.timer"
 
   section "Starting services"
-  for service in seevar-weather seevar-orchestrator seevar-dashboard seevar-gps; do
+  for service in seevar-weather seevar-orchestrator seevar-dashboard; do
     systemctl --user start "$service" \
       && info "Started ${service}" \
       || warn "${service} did not start cleanly — check: systemctl --user status ${service}"

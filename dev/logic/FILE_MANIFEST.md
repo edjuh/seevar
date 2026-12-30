@@ -127,7 +127,6 @@
 | systemd/seeing-scraper.timer | N/A | Run Seeing Scraper Hourly |
 | systemd/seestar_env_lock.service | N/A | Federation Environment Guardian |
 | systemd/seevar-dashboard.service | N/A | SeeVar Dashboard |
-| systemd/seevar-gps.service | N/A | SeeVar Continuous GPS Monitor |
 | systemd/seevar-orchestrator.service | N/A | SeeVar Science Orchestrator |
 | systemd/seevar-orchestrator@.service | N/A | SeeVar Science Orchestrator (%i) |
 | systemd/seevar-planner.service | N/A | SeeVar Nightly Planner |

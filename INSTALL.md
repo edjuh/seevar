@@ -210,8 +210,8 @@ http://data.astrometry.net/4100/
 ## Uninstall / reinstall
 
 ```bash
-systemctl --user stop seevar-dashboard seevar-orchestrator seevar-weather seevar-gps
-systemctl --user disable seevar-dashboard seevar-orchestrator seevar-weather seevar-gps
+systemctl --user stop seevar-dashboard seevar-orchestrator seevar-weather
+systemctl --user disable seevar-dashboard seevar-orchestrator seevar-weather
 rm ~/.config/systemd/user/seevar-*.service
 systemctl --user daemon-reload
 rm -rf ~/seevar
