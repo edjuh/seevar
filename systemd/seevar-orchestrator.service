@@ -1,7 +1,7 @@
 [Unit]
 Description=SeeVar Science Orchestrator
-After=network-online.target seevar-weather.service seevar-gps.service
-Wants=network-online.target seevar-weather.service seevar-gps.service
+After=network-online.target seevar-weather.service
+Wants=network-online.target seevar-weather.service
 StartLimitIntervalSec=300
 StartLimitBurst=5
 
