@@ -41,7 +41,7 @@ SeeVar is in active beta and scientific hardening.
 
 As of April 2026, the project has already confirmed:
 
-- direct hardware control via ZWO's built-in ASCOM Alpaca driver on port `32323`
+- direct hardware control via ZWO’s built-in Alpaca driver, verified in April 2026 ([current interface notes](dev/logic/API_PROTOCOL.MD))
 - autonomous nightly planning
 - sovereign flight execution with a canonical `A1-A12` sequence
 - Bayer-aware raw FITS capture
@@ -189,7 +189,7 @@ Recommended deployment:
 
 - Raspberry Pi running Debian Bookworm
 - external USB storage
-- mirrored RAID1 data storage for observation products
+- configured local or NAS storage for observation products
 - live volatile state in RAM where appropriate
 
 The operating system lives on the SD card.

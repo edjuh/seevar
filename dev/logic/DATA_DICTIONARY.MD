@@ -111,13 +111,9 @@ the same file, one of them is wrong.
 
 ---
 
-## 🗄️ /dev/shm/env_status.json — GPS RAM File
+## 🗄️ /dev/shm/env_status.json — Optional GPS telemetry
 
-- **Writer:** `core/utils/gps_monitor.py`
-- **Readers:** `core/flight/orchestrator.py` (`_check_gps`),
-  `core/flight/vault_manager.py`
-- **Schema:** `gps_status`, `lat`, `lon`, `elevation`, `timestamp`
-- **Notes:** RAM filesystem (`/dev/shm`) — fast, no SD wear.
-  Populated by `gps_monitor.py` daemon from `gpsd` on `127.0.0.1:2947`.
-  Null Island guard: `lat=0.0, lon=0.0` is rejected as invalid.
-  If file absent or stale, preflight GPS pillar returns `NO-DATA`.
+- **Writer:** `core/utils/gps_monitor.py` when run with `gpsd`.
+- **Readers:** The dashboard and `core/flight/vault_manager.py`.
+- **Fields include:** `gps_status`, `lat`, `lon`, `maidenhead`, `last_update`.
+- **Default:** Fixed-site operation uses configured coordinates and the host clock.

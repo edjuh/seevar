@@ -10,7 +10,7 @@ Describe the change clearly and concretely.
 - [ ] Protocol / hardware control change
 
 ### Does this affect:
-- [ ] Alpaca control path (`32323`)
+- [ ] Native Alpaca or Seestar_alp hardware interface
 - [ ] State machine / orchestrator
 - [ ] Preflight planning / horizon logic
 - [ ] Postflight calibration / photometry

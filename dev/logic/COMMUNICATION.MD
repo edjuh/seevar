@@ -1,15 +1,11 @@
 # 📡 COMMUNICATION PROTOCOL
 
 > **Status:** ⚠️ RETIRED (historical record)
-> **Superseded by:** Alpaca REST on port 32323. See `ALPACA_BRIDGE.MD`.
+> **Current interfaces:** See [the hardware protocol](API_PROTOCOL.MD).
 > **Version:** 3.0.0
 
-The TCP JSON-RPC protocol described below was the operational path
-during the Sovereign era (v1.0–v1.7). As of v3.0.0 (2026-03-30), all
-hardware control uses the official ZWO ASCOM Alpaca REST API.
-
-Port 4700 may still be used by explicit diagnostics/RPC tools where documented,
-but it is not the current production flight-control law.
+The TCP JSON-RPC examples below document the Sovereign era (v1.0–v1.7).
+On DEV, Seestar_alp handles firmware communication.
 
 ---
 

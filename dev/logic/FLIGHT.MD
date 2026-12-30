@@ -10,11 +10,9 @@ is the telescope doing science.
 For each target in the canonical nightly plan, the pipeline executes
 one fixed twelve-step sequence — the Sovereign Flight Sequence.
 One raw FITS frame per target. No stacking. No consumer processing.
-Sovereign RAW data only, written directly to RAID1.
+Raw science data is written to the configured storage.
 
-All hardware communication is via ASCOM Alpaca REST on port 32323.
-The pilot speaks directly to the telescope's built-in Alpaca driver.
-No phone app. No session master. No intermediate middleware.
+The A1–A12 steps below describe the direct Alpaca pilot. See [the hardware protocol](API_PROTOCOL.MD) for DEV’s Seestar_alp interface.
 
 **Entry condition:** PLANNING complete, target list non-empty
 **Exit conditions:**

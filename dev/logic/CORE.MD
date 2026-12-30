@@ -21,7 +21,7 @@ Fleet naming and founding principles: `PICKERING_PROTOCOL.MD`.
 ### Phase 2 — Flight (autonomous nightly execution)
 
 5. **The Gate** — `core/flight/orchestrator.py` runs Go/No-Go checks:
-   storage, hardware (Alpaca management API on port 32323), GPS clock, weather, fog.
+   storage, hardware reachability for the selected interface, host time, weather, and fog.
 6. **The Scoring** — Orchestrator scores observable targets by meridian-aware priority.
 7. **The Acquisition** — `core/flight/pilot.py` v3.0.0 `DiamondSequence.acquire()` executes
    per target via Alpaca REST:
@@ -39,9 +39,7 @@ Fleet naming and founding principles: `PICKERING_PROTOCOL.MD`.
 
 *Do not live in the moment. Plan for the astronomical night.*
 
-*The Alpaca REST API on port 32323 is the sole control path for all science acquisition.*
-
-*Port 4700 is retained read-only for battery/charger telemetry via WilhelminaMonitor.*
+*See [the hardware protocol](API_PROTOCOL.MD) for the native driver and DEV’s Seestar_alp endpoints.*
 
 ## Hardware Identity
 
