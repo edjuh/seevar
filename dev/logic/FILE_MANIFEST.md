@@ -27,15 +27,10 @@
 | core/flight/pointing_model.py | 1.0.0 | Store and apply a short-lived constant pointing correction measured from solved pre-alignment fields. |
 | core/flight/sim_runner.py | 1.0.0 | Execute a full realtime nightly simulation against tonights_plan.json with structured CLI output and live system_stat... |
 | core/flight/vault_manager.py | 1.4.1 | Secure metadata access with actual bi-directional tomli_w syncing. |
-| core/hardware/fleet_mapper.py | 2.0.0 | Read [[seestars]] from config.toml, load hardware constants from core/hardware/models/<model>.json, and produce data/... |
-| core/hardware/fleet_monitor.py | 1.1.0 | Periodic generic fleet status logger for configured scopes, emitting stable per-scope operational telemetry into both... |
-| core/hardware/hardware_loader.py | 1.2.0 | Auto-detect Seestar hardware via Alpaca UDP discovery beacon (port 32227), fingerprint sensor via HTTP Alpaca API, lo... |
 | core/hardware/ladies.txt | N/A | Human-readable naming notes for configured Seestar telescopes. |
-| core/hardware/live_battery.py | 1.3.0 | Poll live Seestar battery and charger state from JSON-RPC pi_get_info on port 4701, while preserving the older poll_b... |
-| core/hardware/live_scope_status.py | 1.0.2 | Generic live scope-status polling helper that fuses Alpaca telescope/camera state with optional live battery telemetr... |
-| core/hardware/models/S30-Pro.json | JSON | Structured configuration or seed data used by SeeVar. |
-| core/hardware/models/S30.json | JSON | Structured configuration or seed data used by SeeVar. |
-| core/hardware/models/S50.json | JSON | Structured configuration or seed data used by SeeVar. |
+| data/S30-Pro.json | JSON | Structured configuration or seed data used by SeeVar. |
+| data/S30.json | JSON | Structured configuration or seed data used by SeeVar. |
+| data/S50.json | JSON | Structured configuration or seed data used by SeeVar. |
 | core/ledger_manager.py | 1.6.1 | The High-Authority Mission Brain. Manages target cadence and observation history. Filters tonights_plan.json by caden... |
 | core/postflight/aavso_reporter.py | 1.5.0 | Generate and validate AAVSO Extended Format reports in data/reports/ using SeeVar TG photometry defaults for OSC Baye... |
 | core/postflight/accountant.py | 2.5.0 | Sweep local_buffer, build aligned stack-first science products from dark-calibrated frames, require real solved WCS,... |

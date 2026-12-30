@@ -16,6 +16,11 @@ config.toml.ed
 # Credentials & Config — never commit real config
 *.csv
 data/
+!/data/
+/data/*
+!/data/S30.json
+!/data/S30-Pro.json
+!/data/S50.json
 data/archive/
 data/hardware_telemetry.json
 data/ledger.json
@@ -27,7 +32,7 @@ data/sequences/
 data/ssc_payload.json
 data/system_state.json
 data/tonights_plan.json
-# Data — track structure, never content
+# Data — track shipped model JSON only
 data/weather_state.json
 /dev/shm/
 .DS_Store
