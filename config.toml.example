@@ -218,7 +218,7 @@ home_grid = "IO91WM"
 # -----------------------------------------------------------------------------
 # FLEET — required
 # One [[seestars]] entry per telescope.
-# model : must match a file in core/hardware/models/ (S30, S30-Pro, S50)
+# model : telescope model name. Reference model JSON files are kept in data/.
 # ip    : telescope IP address on your local network — set TBD until known
 # mount : altaz for all current Seestar units
 #
