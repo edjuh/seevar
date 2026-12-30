@@ -104,7 +104,7 @@ the same file, one of them is wrong.
   {TARGET}_{YYYYMMDDTHHMMSS}_Raw.fits    ← sovereign acquisition output
   {TARGET}_{YYYYMMDDTHHMMSS}_Green.fits  ← science processor output
   ```
-- **Notes:** Symlink → `/mnt/raid1/data/local_buffer/` (RAID1 USB).
+- **Notes:** Working buffer under the SeeVar data directory.
   Transient — FITS move to `/mnt/astronas/{TARGET}/` after NAS rsync.
   Never treat as archival storage. FITS are `BITPIX=16`, uint16,
   big-endian, GRBG Bayer, `NAXIS1=2160`, `NAXIS2=3840`.

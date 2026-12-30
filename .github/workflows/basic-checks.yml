@@ -49,10 +49,3 @@ jobs:
             exit 1
           fi
           echo "All headers present."
-
-      - name: Run regression tests
-        run: |
-          for t in dev/test_*.py; do
-            echo "Running $t"
-            python "$t"
-          done

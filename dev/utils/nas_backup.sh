@@ -15,8 +15,8 @@ NAS_DIR=$(awk -F '"' '/^[[:space:]]*primary_dir[[:space:]]*=/{print $2; exit}' "
 BASE_DEST="${NAS_DIR%/}/backup"
 SNAPSHOT_DEST="$BASE_DEST/seevar_$TIMESTAMP"
 
-# Explicitly mapping to the exact symlink target
-RAID_DATA_DIR="/mnt/raid1/data"
+# Read the configured source or the project data directory.
+DATA_SOURCE="${SEEVAR_BACKUP_DATA_DIR:-$SOURCE_DIR/data}"
 
 echo "📦 Initiating SeeVar Snapshot from $SOURCE_DIR..."
 mkdir -p "$SNAPSHOT_DEST"
@@ -30,21 +30,21 @@ rsync -rtv --delete \
   --exclude='data/' \
   "$SOURCE_DIR/" "$SNAPSHOT_DEST/"
 
-echo "📦 Initiating Data Snapshot from $RAID_DATA_DIR..."
+echo "📦 Initiating Data Snapshot from $DATA_SOURCE..."
 mkdir -p "$SNAPSHOT_DEST/data"
 
-# Explicitly backup durable RAID1 data only.
+# Back up durable SeeVar data.
 # Raw/cached FITS and WCS products are transient and should not flood NAS snapshots.
-if [ -d "$RAID_DATA_DIR" ]; then
+if [ -d "$DATA_SOURCE" ]; then
   rsync -rtv --delete \
     --exclude='local_buffer/' \
     --exclude='verify_buffer/' \
     --exclude='calibrated_buffer/' \
     --exclude='process/' \
     --exclude='archive/' \
-    "$RAID_DATA_DIR/" "$SNAPSHOT_DEST/data/"
+    "$DATA_SOURCE/" "$SNAPSHOT_DEST/data/"
 else
-  echo "⚠️ Warning: RAID data directory $RAID_DATA_DIR not found. Skipping data backup."
+  echo "⚠️ Warning: Data directory $DATA_SOURCE not found. Skipping data backup."
 fi
 
 # SMB mounts often reject symlinks. Write a pointer file instead.
